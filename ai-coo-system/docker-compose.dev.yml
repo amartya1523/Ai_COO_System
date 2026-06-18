@@ -1,0 +1,30 @@
+version: '3.9'
+
+# Development override — mounts source code for hot reload
+services:
+  mongodb:
+    image: mongo:7
+    container_name: ai-coo-mongodb-dev
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ai-coo-system
+    volumes:
+      - mongodb_dev_data:/data/db
+    networks:
+      - ai-coo-dev-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-coo-redis-dev
+    ports:
+      - "6379:6379"
+    networks:
+      - ai-coo-dev-net
+
+volumes:
+  mongodb_dev_data:
+
+networks:
+  ai-coo-dev-net:
+    driver: bridge
